@@ -560,6 +560,11 @@
             "type": "boolean",
             "description": "Whether to insert the content script on about:blank and about:srcdoc.",
             "default": false
+          },
+          "match_origin_as_fallback": {
+            "type": "boolean",
+            "description": "Whether to insert the content script in frames with an opaque origin, such as about:, data:, blob: and filesystem: URLs, if they were created by a page that matches. The patterns in matches must have a wildcard path.",
+            "default": false
           }
         }
       }
