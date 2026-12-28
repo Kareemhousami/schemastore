@@ -1,0 +1,17 @@
+name: oss-check
+on: {push: {branches: ['ci/**']}}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm ci
+      - run: npx prettier --check $(git ls-files 'src/*test/webextension/man*' 'src/test/chrome-manifest/*') src/schemas/json/webextension.json src/schemas/json/chrome-manifest.json
+      - if: always()
+        run: node ./cli.js check --schema-name=webextension.json
+      - if: always()
+        run: node ./cli.js check --schema-name=chrome-manifest.json
+      - if: always()
+        run: node ./cli.js check
